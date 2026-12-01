@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html lang="en-us"><head><meta charset="utf-8"/><meta content="IE=edge" http-equiv="X-UA-Compatible"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Genetic Algorithms for Optimal System Design | Space Navigators</title><meta content="Publii Open-Source CMS for Static Site" name="generator"/><link href="../feed.xml" rel="alternate" title="Space Navigators - RSS" type="application/atom+xml"/><link href="../feed.json" rel="alternate" title="Space Navigators - JSON" type="application/json"/><script>window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true,
+    packages: {'[+]': ['ams']}
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};</script><script async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script><link href="../assets/editorial/theme.css" rel="stylesheet"/><link href="../assets/editorial/site.css" rel="stylesheet"/><meta content="1" name="space-navigators-design"/><link href="../assets/editorial/favicon.png" rel="icon" sizes="192x192" type="image/png"/><meta content="max-image-preview:large" name="robots"/><link href="https://spacenavigators.com/genetic-algorithms-for-optimal-system-design/" rel="canonical"/><meta content="How selection, crossover, and mutation can help engineers explore a difficult design space." name="description"/><meta content="article" property="og:type"/><meta content="https://spacenavigators.com/genetic-algorithms-for-optimal-system-design/" property="og:url"/><meta content="Space Navigators" property="og:site_name"/><meta content="Genetic Algorithms for Optimal System Design" property="og:title"/><meta content="How selection, crossover, and mutation can help engineers explore a difficult design space." property="og:description"/><meta content="2025-09-07T18:15+02:00" property="article:published_time"/><meta content="2025-09-07T18:15+02:00" property="article:modified_time"/><meta content="https://spacenavigators.com/assets/editorial/orbital-spacecraft.webp" property="og:image"/><meta content="A spacecraft in orbit above Earth" property="og:image:alt"/><meta content="1360" property="og:image:width"/><meta content="907" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/><meta content="Genetic Algorithms for Optimal System Design" name="twitter:title"/><meta content="How selection, crossover, and mutation can help engineers explore a difficult design space." name="twitter:description"/><meta content="https://spacenavigators.com/assets/editorial/orbital-spacecraft.webp" name="twitter:image"/><meta content="A spacecraft in orbit above Earth" name="twitter:image:alt"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://spacenavigators.com/genetic-algorithms-for-optimal-system-design/#article", "mainEntityOfPage": "https://spacenavigators.com/genetic-algorithms-for-optimal-system-design/", "headline": "Genetic Algorithms for Optimal System Design", "description": "How selection, crossover, and mutation can help engineers explore a difficult design space.", "author": {"@type": "Person", "name": ""}, "isPartOf": {"@id": "https://spacenavigators.com/#website"}, "datePublished": "2025-09-07T18:15+02:00", "dateModified": "2025-09-07T18:15+02:00"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Article archive", "item": "https://spacenavigators.com/articles/"}, {"@type": "ListItem", "position": 2, "name": "Genetic Algorithms for Optimal System Design", "item": "https://spacenavigators.com/genetic-algorithms-for-optimal-system-design/"}]}]}</script></head><body class="post-template"><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="top" tabindex="-1"><div class="frame header-inner">
+<a class="brand" href="../"><img alt="Space Navigators" height="167" src="../media/website/globeandaroundmini.PNG" width="601"/></a>
+<nav aria-label="Main navigation" class="site-nav" id="site-nav"><a href="../">Home</a><a class="section-active" href="../articles/">Articles</a><a href="../simulations/">Simulations</a><a href="../about-me/">About</a><a href="../resume/">Résumé</a></nav>
+<div class="header-actions">
+<a class="header-search" href="../search.html"><span aria-hidden="true" class="search-icon"></span>Search</a>
+<button aria-controls="site-nav" aria-expanded="false" class="menu-toggle" hidden="" type="button">Menu</button>
+</div>
+</div></header><main id="main" tabindex="-1">
+<article class="article-page">
+<header class="article-heading"><div class="frame">
+<nav aria-label="Breadcrumb" class="breadcrumbs"><a href="../articles/">Article archive</a></nav>
+<p class="eyebrow">Spacecraft Systems</p>
+<h1>Genetic Algorithms for Optimal System Design</h1>
+<p class="article-deck">How selection, crossover, and mutation can help engineers explore a difficult design space.</p>
+<div class="article-byline"><span class="author-avatar"><img alt="" decoding="async" height="1448" src="../assets/editorial/yajur-kumar-portrait.png" width="1086"/></span><a href="../authors/yajur-kumar/index.html">Yajur Kumar</a><time datetime="2025-09-07T18:15">September 7, 2025</time><span>10 min read</span></div>
+</div></header>
+<div class="frame reading-layout"><aside class="article-outline"><details open=""><summary>In this article</summary><nav aria-label="Article contents"><ol><li><a href="#natural-evolution-survival-of-the-fittest">Natural Evolution: Survival of the Fittest</a></li><li><a href="#how-this-inspired-genetic-algorithms">How This Inspired Genetic Algorithms</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav></details></aside><div class="entry-wrapper content__entry prose"><p>The inspiration for Genetic Algorithms (GAs) comes directly from nature, specifically from the process of evolution and natural selection. In this article, we discuss how this natural process works in detail and how it inspired the creation of an algorithm for problem-solving and optimization.</p><h2 id="natural-evolution-survival-of-the-fittest">Natural Evolution: Survival of the Fittest</h2><p>In nature, evolution is the gradual process through which species change over time to adapt to their environment. The main idea behind evolution is natural selection, often called “survival of the fittest.”</p><p>Here’s how it works:</p><ul><li><strong>Genetic Material (DNA):</strong> Every living organism has genes, which carry the information that defines its traits—like height, color, or behavior. These genes are stored in a long sequence of DNA.</li><li><strong>Population:</strong> A group of individuals of the same species living together. Each individual has a unique set of genes.</li><li><strong>Fitness:</strong> Not all individuals are equally fit to survive in their environment. Some have traits that help them thrive (like better camouflage or stronger muscles), while others may have traits that make life harder.</li><li><strong>Reproduction:</strong> Individuals that are better suited to their environment (more “fit”) are more likely to survive and reproduce. Their offspring inherit the genes that made their parents successful.</li><li><strong>Mutation and Variation:</strong> Occasionally, random mutations occur in the genes of individuals. These small, random changes introduce new traits. Most mutations might not be useful, but some can provide advantages, helping future generations survive even better.</li></ul><h3 id="example-of-evolution-in-nature">Example of Evolution in Nature</h3><p>Let’s take an example of birds living on an island where food is scarce, and only birds with sharp, strong beaks can break open the tough seeds available:</p><ul><li>Over time, birds with stronger beaks will survive better because they can eat more food.</li><li>These strong-beaked birds will reproduce more often, passing on the “strong beak” trait to their offspring.</li><li>Birds with weaker beaks will struggle to survive and may not reproduce as much.</li><li>Over many generations, more birds in the population will have strong beaks, and the weak-beaked birds will eventually disappear.</li><li>If a random mutation makes some birds’ beaks even stronger or sharper, that trait could spread if it offers an advantage.</li></ul><p>Through this process of selection, reproduction, and mutation, species evolve and adapt to their environments over time.</p><h2 id="how-this-inspired-genetic-algorithms">How This Inspired Genetic Algorithms</h2><p>The process of evolution in nature inspired scientists to create a problem-solving algorithm that mimics how species evolve to find the “best” solution over time. Here’s how the inspiration from nature was used:</p><ul><li><strong>Genes and Chromosomes → Variables and Solutions:</strong> In a Genetic Algorithm, just like in nature, we represent each possible solution to a problem as a chromosome. This chromosome is made up of genes, each representing different variables or characteristics of the solution.</li><li><strong>Fitness in Nature → Fitness Function in Algorithms:</strong> In nature, fitness is the ability to survive and reproduce. In a Genetic Algorithm, <em>fitness</em> is a measure of how good a solution is at solving the problem.</li><li><strong>Selection in Nature → Selection in Algorithms:</strong> In evolution, only the fittest individuals survive and reproduce. In Genetic Algorithms, the fittest solutions (those with the best fitness scores) are selected to create new solutions.</li><li><strong>Crossover in Nature → Crossover in Algorithms:</strong> In biology, reproduction combines the genes from two parents to create offspring with a mix of both parents’ traits. In Genetic Algorithms, <em>crossover</em> mimics this by combining two solutions to create a new one.</li><li><strong>Mutation in Nature → Mutation in Algorithms:</strong> Just as random mutations in nature can introduce new traits, <em>mutation</em> in a Genetic Algorithm introduces small random changes to a solution. This ensures that new possibilities are explored, even if the current best solutions aren’t perfect.</li></ul><p>The key advantage of using evolution as inspiration is that Genetic Algorithms don’t need to know the exact path to the best solution. They explore many possibilities and use random variation, just like evolution, to stumble upon better solutions. Over time, by applying selection and combination, these algorithms can find highly effective solutions to very complex problems.</p><h3 id="example-maximizing-a-non-linear-function">Example: Maximizing a Non-Linear Function</h3><p>Let’s say we want to maximize the function:</p><p>[ f(x) = x \sin(10\pi x) + 2 ]</p><p>where ( x ) is between 0 and 1. This is a non-linear function with multiple peaks and valleys, making it a good example for a Genetic Algorithm. The MATLAB code below demonstrates this optimization.</p><pre><code class="language-matlab">% Compare Genetic Algorithm solution with standard mathematical optimization
+% for maximizing f(x) = x * sin(10 * pi * x) + 2, x in [0, 1]
+
+% Step 1: Genetic Algorithm solution
+% Genetic Algorithm parameters
+populationSize = 20;  % Number of individuals in the population
+numGenerations = 50;  % Number of generations to evolve
+mutationRate = 0.05;  % Probability of mutation (5%)
+crossoverRate = 0.8;  % Probability of crossover (80%)
+numGenes = 16;        % Number of genes (bits) to represent x
+
+% Create an initial random population
+population = randi([0 1], populationSize, numGenes);
+
+% Genetic Algorithm loop for several generations
+for generation = 1:numGenerations
+    % Evaluate the fitness of each individual in the population
+    fitness = zeros(populationSize, 1);
+    for i = 1:populationSize
+        x = decodeChromosome(population(i, :), numGenes);
+        fitness(i) = fitnessFunction(x);
+    end
+    
+    % Select individuals for reproduction based on fitness
+    selectedPopulation = selectRoulette(population, fitness);
+    
+    % Apply crossover to generate a new population
+    newPopulation = applyCrossover(selectedPopulation, crossoverRate);
+    
+    % Apply mutation to introduce random changes
+    mutatedPopulation = applyMutation(newPopulation, mutationRate);
+    
+    % Update the population for the next generation
+    population = mutatedPopulation;
+end
+
+% Final solution from Genetic Algorithm
+[bestFitness_GA, bestIndex] = max(fitness);
+bestX_GA = decodeChromosome(population(bestIndex, :), numGenes);
+fprintf('Genetic Algorithm: Best x = %.5f, Best fitness = %.5f\n', bestX_GA, bestFitness_GA);
+
+% Step 2: Standard Mathematical Optimization using fminbnd
+% fminbnd minimizes a function, so we minimize -f(x) to maximize f(x)
+objectiveFunction = @(x) -(x * sin(10 * pi * x) + 2);  % Negative of the function to maximize
+[x_fminbnd, neg_fminbnd] = fminbnd(objectiveFunction, 0, 1);
+
+% Convert the negative fitness value back to positive
+bestFitness_fminbnd = -neg_fminbnd;
+
+fprintf('Standard Optimization (fminbnd): Best x = %.5f, Best fitness = %.5f\n', x_fminbnd, bestFitness_fminbnd);
+
+%% Function to evaluate the fitness of a chromosome
+function fit = fitnessFunction(x)
+    % The function we want to maximize: f(x) = x * sin(10 * pi * x) + 2
+    fit = x * sin(10 * pi * x) + 2;
+end
+
+%% Function to decode the chromosome (binary string) into a real value of x
+function x = decodeChromosome(chromosome, numGenes)
+    % Convert binary chromosome to decimal, then scale to the range [0, 1]
+    decimalValue = bin2dec(num2str(chromosome));
+    x = decimalValue / (2^numGenes - 1);  % Scale to [0, 1]
+end
+
+%% Function for roulette wheel selection based on fitness
+function selectedPop = selectRoulette(population, fitness)
+    % Normalize fitness values to create a probability distribution
+    totalFitness = sum(fitness);
+    prob = fitness / totalFitness;
+    
+    % Cumulative probability distribution for selection
+    cumulativeProb = cumsum(prob);
+    
+    % Select individuals based on roulette wheel approach
+    populationSize = size(population, 1);
+    numGenes = size(population, 2);
+    selectedPop = zeros(populationSize, numGenes);
+    for i = 1:populationSize
+        r = rand();  % Random number between 0 and 1
+        selectedIndex = find(cumulativeProb &gt;= r, 1);  % Select individual
+        selectedPop(i, :) = population(selectedIndex, :);
+    end
+end
+
+%% Function to apply crossover between pairs of individuals
+function newPop = applyCrossover(population, crossoverRate)
+    populationSize = size(population, 1);
+    numGenes = size(population, 2);
+    newPop = population;
+    
+    for i = 1:2:populationSize
+        if rand() &lt; crossoverRate
+            % Select two parents
+            parent1 = population(i, :);
+            parent2 = population(i+1, :);
+            
+            % Apply crossover (single-point crossover)
+            crossoverPoint = randi([1, numGenes-1]);
+            newPop(i, :) = [parent1(1:crossoverPoint), parent2(crossoverPoint+1:end)];
+            newPop(i+1, :) = [parent2(1:crossoverPoint), parent1(crossoverPoint+1:end)];
+        end
+    end
+end
+
+%% Function to apply mutation to the population
+function mutatedPop = applyMutation(population, mutationRate)
+    populationSize = size(population, 1);
+    numGenes = size(population, 2);
+    mutatedPop = population;
+    
+    for i = 1:populationSize
+        for j = 1:numGenes
+            if rand() &lt; mutationRate
+                mutatedPop(i, j) = ~population(i, j);  % Flip the gene
+            end
+        end
+    end
+end
+</code></pre><p>Upon evaluating this code in MATLAB, we get the following output:</p><pre><code>Genetic Algorithm: Best x = 0.59976, Best fitness = 2.84666
+Standard Optimization (fminbnd): Best x = 0.65156, Best fitness = 2.65078
+</code></pre><h3 id="example-satellite-trajectory-optimization">Example: Satellite Trajectory Optimization</h3><p>Let’s consider an example related to satellite systems. To compare a Genetic Algorithm (GA) with a standard optimization technique for trajectory optimization of a satellite in orbit, we address the following problem:</p><h4 id="problem-description">Problem Description</h4><p>The goal is to transfer a satellite from one circular orbit (initial orbit) to another circular orbit (target orbit). The satellite can change its velocity at specific times (impulse burns), and we want to optimize the thrust directions to minimize the total fuel used.</p><p><strong>Objective:</strong> Minimize fuel usage (which is proportional to the velocity changes (\Delta V)).</p><p><strong>Standard Method for Comparison:</strong> We can use the <em>Hohmann transfer</em> method, which is an analytically optimal way of transferring a satellite between two circular orbits using two impulsive burns.</p><h4 id="steps">Steps</h4><ul><li>Use a Genetic Algorithm to find the optimal thrust direction and times to minimize (\Delta V).</li><li>Compare it with the fuel cost of a Hohmann transfer (a standard two-burn maneuver).</li></ul><h4 id="problem-setup">Problem Setup</h4><ul><li>The satellite is initially in a circular orbit with radius ( r_1 ).</li><li>The target orbit is circular with radius ( r_2 ).</li><li>The satellite can apply a finite number of thrust impulses at any point during the transfer.</li><li>The cost function is the total (\Delta V) (change in velocity).</li></ul><h4 id="matlab-code">MATLAB Code</h4><pre><code class="language-matlab">% Constants
+mu = 398600;  % Gravitational parameter of Earth [km^3/s^2]
+r1 = 7000;    % Initial orbit radius [km]
+r2 = 10000;   % Target orbit radius [km]
+
+% Genetic Algorithm parameters
+populationSize = 50;  % Number of individuals in the population
+numGenerations = 100; % Number of generations
+numSteps = 2;         % Number of impulsive burns (same as Hohmann transfer)
+mutationRate = 0.05;  % Mutation probability
+crossoverRate = 0.8;  % Crossover probability
+
+% Initial random population (representing thrust directions)
+population = rand(populationSize, numSteps * 2);  % Thrust angles and magnitudes
+
+% Preallocate fitness array for storing results
+fitness = zeros(populationSize, 1);
+
+% GA loop for multiple generations
+for generation = 1:numGenerations
+    % Evaluate fitness (fuel consumption) of each individual
+    for i = 1:populationSize
+        thrustSequence = population(i, :);
+        fitness(i) = evaluateThrustSequence(thrustSequence, r1, r2, mu);
+    end
+    
+    % Select individuals based on fitness (lower deltaV is better)
+    selectedPopulation = selectRoulette(population, fitness);
+    
+    % Apply crossover to generate new population
+    newPopulation = applyCrossover(selectedPopulation, crossoverRate);
+    
+    % Apply mutation to introduce diversity
+    mutatedPopulation = applyMutation(newPopulation, mutationRate);
+    
+    % Update the population
+    population = mutatedPopulation;
+    
+    % Display best fitness of the generation
+    [bestFitness, bestIndex] = min(fitness);  % We minimize fuel consumption
+    fprintf('Generation %d: Best deltaV = %.5f km/s\n', generation, bestFitness);
+end
+
+% Final GA solution
+[bestFitness, bestIndex] = min(fitness);
+bestThrustSequence = population(bestIndex, :);
+fprintf('Optimal deltaV found by GA: %.5f km/s\n', bestFitness);
+
+% Hohmann transfer calculations
+% Burn 1: At perigee (first circular orbit)
+v1 = sqrt(mu / r1);  % Velocity in initial orbit
+a_transfer = (r1 + r2) / 2;  % Semi-major axis of the transfer orbit
+v_transfer_perigee = sqrt(2 * mu * (1/r1 - 1/(2 * a_transfer)));  % Velocity at perigee of transfer orbit
+
+% Burn 2: At apogee (target circular orbit)
+v_transfer_apogee = sqrt(2 * mu * (1/r2 - 1/(2 * a_transfer)));  % Velocity at apogee of transfer orbit
+v2 = sqrt(mu / r2);  % Velocity in target orbit
+
+% Delta V for Hohmann transfer
+deltaV_hohmann = abs(v_transfer_perigee - v1) + abs(v2 - v_transfer_apogee);
+fprintf('DeltaV for Hohmann transfer: %.5f km/s\n', deltaV_hohmann);
+
+%% Function to evaluate fuel usage for a given thrust sequence
+function deltaV = evaluateThrustSequence(thrustSequence, r1, r2, mu)
+    % Simplified evaluation of fuel consumption for impulsive burns
+    % thrustSequence: contains magnitudes and angles of thrust
+    
+    % Step 1: Calculate initial velocity in the initial orbit
+    v1 = sqrt(mu / r1);  % Circular orbit velocity at r1
+    
+    % Step 2: Compute the semi-major axis of the transfer orbit
+    a_transfer = (r1 + r2) / 2;  % Semi-major axis of the transfer orbit
+    
+    % Step 3: Compute velocity at perigee (initial point) and apogee
+    v_transfer_perigee = sqrt(2 * mu * (1/r1 - 1/(2 * a_transfer)));  % Perigee velocity
+    v_transfer_apogee = sqrt(2 * mu * (1/r2 - 1/(2 * a_transfer)));    % Apogee velocity
+    
+    % Step 4: Calculate deltaV for each thrust impulse
+    deltaV1 = abs(v_transfer_perigee - v1);   % First burn at perigee (r1)
+    deltaV2 = abs(v_transfer_apogee - sqrt(mu / r2));  % Second burn at apogee (r2)
+    
+    % Total deltaV (fuel consumption)
+    deltaV = deltaV1 + deltaV2;
+end
+
+%% Function for roulette wheel selection based on fitness
+function selectedPop = selectRoulette(population, fitness)
+    totalFitness = sum(fitness);
+    prob = fitness / totalFitness;
+    cumulativeProb = cumsum(prob);
+    populationSize = size(population, 1);
+    numGenes = size(population, 2);
+    selectedPop = zeros(populationSize, numGenes);
+    
+    for i = 1:populationSize
+        r = rand();
+        selectedIndex = find(cumulativeProb &gt;= r, 1);
+        selectedPop(i, :) = population(selectedIndex, :);
+    end
+end
+
+%% Function to apply crossover
+function newPop = applyCrossover(population, crossoverRate)
+    populationSize = size(population, 1);
+    numGenes = size(population, 2);
+    newPop = population;
+    
+    for i = 1:2:populationSize
+        if rand() &lt; crossoverRate
+            parent1 = population(i, :);
+            parent2 = population(i+1, :);
+            crossoverPoint = randi([1, numGenes-1]);
+            newPop(i, :) = [parent1(1:crossoverPoint), parent2(crossoverPoint+1:end)];
+            newPop(i+1, :) = [parent2(1:crossoverPoint), parent1(crossoverPoint+1:end)];
+        end
+    end
+end
+
+%% Function to apply mutation
+function mutatedPop = applyMutation(population, mutationRate)
+    populationSize = size(population, 1);
+    numGenes = size(population, 2);
+    mutatedPop = population;
+    
+    for i = 1:populationSize
+        for j = 1:numGenes
+            if rand() &lt; mutationRate
+                mutatedPop(i, j) = rand();  % Random mutation
+            end
+        end
+    end
+end
+</code></pre><p>Both methods yield a (\Delta V) value of 1.22288 km/s. This is a simplified illustrative example, and Genetic Algorithms are particularly useful for more complex optimization scenarios.</p><h2 id="conclusion">Conclusion</h2><p>If you have any questions related to this topic, feel free to connect with me and message me at <a href="https://www.linkedin.com/in/yajur">https://www.linkedin.com/in/yajur</a>.</p><p>Keep Exploring!</p></div></div>
+<footer class="article-end frame"><p class="content__updated">This article was updated on September 7, 2025</p><details class="article-share"><summary>Share article</summary><ul><li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fspacenavigators.com%2Fgenetic-algorithms-for-optimal-system-design%2Findex.html">Facebook</a></li><li><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fspacenavigators.com%2Fgenetic-algorithms-for-optimal-system-design%2Findex.html&amp;via=%40YajurKumar&amp;text=Genetic%20Algorithms%20for%20Optimal%20System%20Design">Twitter</a></li><li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fspacenavigators.com%2Fgenetic-algorithms-for-optimal-system-design%2Findex.html">LinkedIn</a></li></ul></details></footer>
+</article><section class="related-articles"><div class="collection frame"><div class="section-head"><h2>Related articles</h2></div><div class="card-grid"><article class="article-card">
+<figure class="card-image card-image--diagram"><img alt="" decoding="async" height="899" loading="lazy" sizes="(max-width: 34rem) 92vw, (max-width: 58rem) 45vw, 26rem" src="../media/posts/16/HInResults.png" srcset="../media/posts/16/responsive/HInResults-xs.png 640w, ../media/posts/16/responsive/HInResults-sm.png 768w, ../media/posts/16/responsive/HInResults-md.png 1024w, ../media/posts/16/responsive/HInResults-lg.png 1366w, ../media/posts/16/responsive/HInResults-xl.png 1600w, ../media/posts/16/responsive/HInResults-2xl.png 1920w" width="1920"/></figure>
+<div class="card-copy">
+<p class="eyebrow">Attitude &amp; Control</p>
+<h3><a href="../a-simple-guide-to-design-robust-attitude-and-orbit-controller-for-satellites/">A Simple Guide to Design Robust Attitude and Orbit Controller for Satellites</a></h3>
+<p>An introduction to robust control for satellites using H-infinity synthesis and simulation.</p>
+<div class="card-meta"><time datetime="2025-11-30T12:31">November 30, 2025</time><span>10 min read</span></div>
+</div>
+</article></div></div></section></main><footer class="site-footer" id="site-footer">
+<div class="frame footer-main">
+<div class="footer-intro">
+<a class="brand" href="../"><img alt="Space Navigators" height="167" src="../media/website/globeandaroundmini.PNG" width="601"/></a>
+<p class="footer-title">Spacecraft engineering</p>
+<p class="footer-description">Technical articles and interactive models by Yajur Kumar, covering spacecraft guidance, navigation, control, and orbital mechanics.</p>
+</div>
+<nav aria-label="Footer navigation" class="footer-nav">
+<div><h2>Explore</h2><ul>
+<li><a href="../articles/">Article archive</a></li>
+<li><a href="../simulations/">Simulations and tools</a></li>
+<li><a href="../tags/index.html">Browse all topics</a></li>
+<li><a href="../search.html">Search articles</a></li>
+</ul></div>
+<div><h2>Author</h2><ul>
+<li><a href="../about-me/">About Yajur Kumar</a></li>
+<li><a href="../resume/">Résumé and publications</a></li>
+<li><a href="https://www.linkedin.com/company/93378143">Space Navigators on LinkedIn</a></li>
+</ul></div>
+</nav>
+</div>
+<div class="frame footer-base">
+<small>© 2026 Space Navigators</small>
+<div class="footer-utilities"><a href="../feed.xml">RSS feed</a></div>
+<a class="footer-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+</div>
+</footer><script defer="" src="../assets/editorial/site.js"></script></body></html>

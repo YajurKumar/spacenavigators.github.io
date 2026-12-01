@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://spacenavigators.com/sitemap.xml
